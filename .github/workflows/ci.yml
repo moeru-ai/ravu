@@ -26,6 +26,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run typecheck
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: bun run test
       - run: bun run spellcheck
       - run: bun run docs:build
