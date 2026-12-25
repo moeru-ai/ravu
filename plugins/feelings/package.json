@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-feelings",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Feelings: the appraisal of each burst, with Mood and Opinion.",
   "license": "AGPL-3.0-or-later",

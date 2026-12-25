@@ -10,6 +10,7 @@
         "@moeru/eslint-config": "catalog:",
         "@moeru/tsconfig": "catalog:",
         "@types/node": "catalog:",
+        "bumpp": "catalog:",
         "cspell": "catalog:",
         "eslint": "catalog:",
         "skills": "catalog:",
@@ -21,7 +22,7 @@
     },
     "packages/core": {
       "name": "@ravu/core",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@modelcontextprotocol/client": "catalog:",
         "@modelcontextprotocol/ext-tasks": "catalog:",
@@ -45,7 +46,7 @@
     },
     "packages/journal": {
       "name": "@ravu/journal",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@xsai/text": "catalog:",
         "drizzle-orm": "catalog:",
@@ -57,7 +58,7 @@
     },
     "packages/mcp-events": {
       "name": "@ravu/mcp-events",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@modelcontextprotocol/client": "catalog:",
         "@modelcontextprotocol/server": "catalog:",
@@ -70,7 +71,7 @@
     },
     "packages/providers": {
       "name": "@ravu/providers",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/resilience": "workspace:",
@@ -90,7 +91,7 @@
     },
     "packages/resilience": {
       "name": "@ravu/resilience",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@xsai/text": "catalog:",
@@ -99,7 +100,7 @@
     },
     "packages/setup": {
       "name": "@ravu/setup",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@moeru/std": "catalog:",
@@ -111,7 +112,7 @@
     },
     "plugins/bond": {
       "name": "@ravu/plugin-bond",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@ravu/core": "workspace:",
         "@ravu/journal": "workspace:",
@@ -126,7 +127,7 @@
     },
     "plugins/feelings": {
       "name": "@ravu/plugin-feelings",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@ravu/core": "workspace:",
         "@ravu/journal": "workspace:",
@@ -142,7 +143,7 @@
     },
     "plugins/glance": {
       "name": "@ravu/plugin-glance",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/core": "workspace:",
@@ -159,7 +160,7 @@
     },
     "plugins/guard": {
       "name": "@ravu/plugin-guard",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/core": "workspace:",
@@ -174,7 +175,7 @@
     },
     "plugins/image": {
       "name": "@ravu/plugin-image",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@ravu/core": "workspace:",
@@ -190,7 +191,7 @@
     },
     "plugins/memory": {
       "name": "@ravu/plugin-memory",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/core": "workspace:",
@@ -208,7 +209,7 @@
     },
     "plugins/memory-baseline": {
       "name": "@ravu/plugin-memory-baseline",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@moeru-ai/cosine-similarity": "catalog:",
@@ -231,7 +232,7 @@
     },
     "plugins/memory-baseline-dreaming": {
       "name": "@ravu/plugin-memory-baseline-dreaming",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/core": "workspace:",
@@ -250,7 +251,7 @@
     },
     "plugins/memory-baseline-wiki": {
       "name": "@ravu/plugin-memory-baseline-wiki",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@ravu/core": "workspace:",
         "@ravu/journal": "workspace:",
@@ -266,7 +267,7 @@
     },
     "plugins/memory-hindsight": {
       "name": "@ravu/plugin-memory-hindsight",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@ravu/core": "workspace:",
         "@ravu/journal": "workspace:",
@@ -280,7 +281,7 @@
     },
     "plugins/memory-honcho": {
       "name": "@ravu/plugin-memory-honcho",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@honcho-ai/sdk": "catalog:",
         "@ravu/core": "workspace:",
@@ -294,7 +295,7 @@
     },
     "plugins/needs": {
       "name": "@ravu/plugin-needs",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/core": "workspace:",
@@ -312,7 +313,7 @@
     },
     "plugins/shell": {
       "name": "@ravu/plugin-shell",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@moeru/std": "catalog:",
@@ -329,7 +330,7 @@
     },
     "plugins/shell-docker": {
       "name": "@ravu/plugin-shell-docker",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@ravu/core": "workspace:",
@@ -343,7 +344,7 @@
     },
     "plugins/shell-local": {
       "name": "@ravu/plugin-shell-local",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@ravu/core": "workspace:",
         "@ravu/plugin-shell": "workspace:",
@@ -355,7 +356,7 @@
     },
     "plugins/shell-ssh": {
       "name": "@ravu/plugin-shell-ssh",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@moeru/std": "catalog:",
@@ -371,7 +372,7 @@
     },
     "plugins/skill-creator": {
       "name": "@ravu/plugin-skill-creator",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@ravu/core": "workspace:",
         "@ravu/journal": "workspace:",
@@ -382,11 +383,11 @@
     },
     "plugins/skills-baseline": {
       "name": "@ravu/plugin-skills-baseline",
-      "version": "0.0.0",
+      "version": "0.0.1",
     },
     "plugins/sleep": {
       "name": "@ravu/plugin-sleep",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/core": "workspace:",
@@ -402,7 +403,7 @@
     },
     "plugins/stt": {
       "name": "@ravu/plugin-stt",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@ravu/core": "workspace:",
@@ -417,7 +418,7 @@
     },
     "plugins/tts": {
       "name": "@ravu/plugin-tts",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@ravu/core": "workspace:",
@@ -433,7 +434,7 @@
     },
     "plugins/wakes": {
       "name": "@ravu/plugin-wakes",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@moeru/std": "catalog:",
         "@ravu/core": "workspace:",
@@ -451,7 +452,7 @@
     },
     "plugins/web-search": {
       "name": "@ravu/plugin-web-search",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@clack/prompts": "catalog:",
         "@moeru/std": "catalog:",
@@ -468,6 +469,7 @@
     },
     "scripts": {
       "name": "@ravu/scripts",
+      "version": "0.0.1",
     },
     "services/ravu": {
       "name": "@ravu/ravu",
@@ -531,7 +533,7 @@
     },
     "services/ravuchat": {
       "name": "@ravu/ravuchat",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "bin": {
         "ravuchat": "./src/cli.ts",
       },
@@ -557,7 +559,7 @@
     },
     "services/ravufeed": {
       "name": "@ravu/ravufeed",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "dependencies": {
         "@modelcontextprotocol/server": "catalog:",
         "@moeru/std": "catalog:",
@@ -576,7 +578,7 @@
     },
     "services/ravugram": {
       "name": "@ravu/ravugram",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "bin": {
         "ravugram": "./src/cli.ts",
       },
@@ -602,7 +604,7 @@
     },
     "services/ravuhome": {
       "name": "@ravu/ravuhome",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "bin": {
         "ravuhome": "./src/cli.ts",
       },
@@ -623,7 +625,7 @@
     },
     "services/ravusim": {
       "name": "@ravu/ravusim",
-      "version": "0.0.0",
+      "version": "0.0.1",
       "bin": {
         "ravusim": "./src/cli.ts",
       },
@@ -647,6 +649,7 @@
     },
     "website": {
       "name": "@ravu/website",
+      "version": "0.0.1",
       "devDependencies": {
         "@radix-ui/colors": "catalog:",
         "@voidzero-dev/vitepress-theme": "catalog:",
@@ -695,6 +698,7 @@
     "@xsai/text-chat": "1.0.0-beta.14",
     "@xsai/text-messages": "1.0.0-beta.14",
     "@xsai/text-responses": "1.0.0-beta.14",
+    "bumpp": "^12.3.0",
     "cac": "^7.1.0",
     "chat": "4.43.0",
     "chinese-conv": "^4.0.0",
@@ -1108,6 +1112,8 @@
 
     "@pkgr/core": ["@pkgr/core@0.3.6", "", {}, "sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA=="],
 
+    "@quansync/fs": ["@quansync/fs@1.1.0", "", { "dependencies": { "quansync": "^1.0.0" } }, "sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg=="],
+
     "@radix-ui/colors": ["@radix-ui/colors@3.0.0", "", {}, "sha512-FUOsGBkHrYJwCSEtWRCIfQbZG7q1e6DgxCIOe1SUQzDe/7rXXeA47s8yCn6fuTNQAj1Zq4oTFi9Yjp3wzElcxg=="],
 
     "@ravu/core": ["@ravu/core@workspace:packages/core"],
@@ -1490,6 +1496,8 @@
 
     "argparse": ["argparse@2.0.1", "", {}, "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="],
 
+    "args-tokenizer": ["args-tokenizer@0.3.0", "", {}, "sha512-xXAd7G2Mll5W8uo37GETpQ2VrE84M181Z7ugHFGQnJZ50M2mbOv0osSZ9VsSgPfJQ+LVG0prSi0th+ELMsno7Q=="],
+
     "aria-hidden": ["aria-hidden@1.2.6", "", { "dependencies": { "tslib": "^2.0.0" } }, "sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA=="],
 
     "array-timsort": ["array-timsort@1.0.3", "", {}, "sha512-/+3GRL7dDAGEfM6TseQk/U+mi18TU2Ms9I3UlLdUMhz2hbvGNTKdj9xniwXfUqgYhHxRx0+8UnKkvlNwVU+cWQ=="],
@@ -1525,6 +1533,8 @@
     "buffer-from": ["buffer-from@1.1.2", "", {}, "sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ=="],
 
     "builtin-modules": ["builtin-modules@3.3.0", "", {}, "sha512-zhaCDicdLuWN5UbN5IMnFqNMhNfo919sH85y2/ea+5Yg9TsTkeZxpL+JLbp6cgYFS4sRLp3YV4S6yDuqVWHYOw=="],
+
+    "bumpp": ["bumpp@12.3.0", "", { "dependencies": { "args-tokenizer": "^0.3.0", "cac": "^7.0.0", "jsonc-parser": "^3.3.1", "package-manager-detector": "^1.8.0", "tinyexec": "^1.3.0", "tinyglobby": "^0.2.17", "unconfig": "^7.5.0", "verkit": "^0.4.0", "yaml": "^2.9.0" }, "bin": { "bumpp": "bin/bumpp.mjs" } }, "sha512-YgW09sgbIGQmAD/Jk7FEGP0tm0PeDz+Zgk+IAk+MOHhb/98pj/l3CgkxSjd7C1O99JPxTNwS+bPOTNaHuNh6lQ=="],
 
     "bun-types": ["bun-types@1.4.4", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ=="],
 
@@ -1949,6 +1959,8 @@
     "json-stable-stringify-without-jsonify": ["json-stable-stringify-without-jsonify@1.0.1", "", {}, "sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw=="],
 
     "jsonc-eslint-parser": ["jsonc-eslint-parser@3.3.0", "", { "dependencies": { "acorn": "^8.5.0", "eslint-visitor-keys": "^5.0.0", "verkit": "^0.3.2" } }, "sha512-hYTGkHGNRZnXOFZ1urhINADoqDrGfpy53cjw+dxk84QE0pUDujQzeUeamNs6Mz44/TKD49z2x6/GVSu4ZrtA+Q=="],
+
+    "jsonc-parser": ["jsonc-parser@3.3.1", "", {}, "sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ=="],
 
     "jsx-ast-utils-x": ["jsx-ast-utils-x@0.1.0", "", {}, "sha512-eQQBjBnsVtGacsG9uJNB8qOr3yA8rga4wAaGG1qRcBzSIvfhERLrWxMAM1hp5fcS6Abo8M4+bUBTekYR0qTPQw=="],
 
@@ -2394,6 +2406,10 @@
 
     "ufo": ["ufo@1.6.4", "", {}, "sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA=="],
 
+    "unconfig": ["unconfig@7.5.0", "", { "dependencies": { "@quansync/fs": "^1.0.0", "defu": "^6.1.4", "jiti": "^2.6.1", "quansync": "^1.0.0", "unconfig-core": "7.5.0" } }, "sha512-oi8Qy2JV4D3UQ0PsopR28CzdQ3S/5A1zwsUwp/rosSbfhJ5z7b90bIyTwi/F7hCLD4SGcZVjDzd4XoUQcEanvA=="],
+
+    "unconfig-core": ["unconfig-core@7.5.0", "", { "dependencies": { "@quansync/fs": "^1.0.0", "quansync": "^1.0.0" } }, "sha512-Su3FauozOGP44ZmKdHy2oE6LPjk51M/TRRjHv2HNCWiDvfvCoxC2lno6jevMA91MYAdCdwP05QnWdWpSbncX/w=="],
+
     "undici": ["undici@6.29.1", "", {}, "sha512-EvRlUt/QqAEvXdQeRMYUfwOQsfzpDztykrG2owGEE/rBOBoYv9uF39ZzsNDh4lTFHhTr2XOZjKkYgueD12ZmGA=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
@@ -2506,6 +2522,8 @@
 
     "@eslint-community/eslint-utils/eslint-visitor-keys": ["eslint-visitor-keys@3.4.3", "", {}, "sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag=="],
 
+    "@quansync/fs/quansync": ["quansync@1.0.0", "", {}, "sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA=="],
+
     "@slack/web-api/p-retry": ["p-retry@4.6.2", "", { "dependencies": { "@types/retry": "0.12.0", "retry": "^0.13.1" } }, "sha512-312Id396EbJdvRONlngUx0NydfrIQ5lsYu0znKVUzVvArzEIt08V1qhtyESbGVd1FGX7UKtiFp5uwKZdM8wIuQ=="],
 
     "@stylistic/eslint-plugin/eslint-visitor-keys": ["eslint-visitor-keys@4.2.1", "", {}, "sha512-Uhdk5sfqcee/9H/rCOJikYz67o0a2Tw2hGRPOG2Y1R2dg7brRe1uG0yaNQDHu+TO/uQPF/5eCapvYSmHUjt7JQ=="],
@@ -2599,6 +2617,10 @@
     "strip-ansi/ansi-regex": ["ansi-regex@5.0.1", "", {}, "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ=="],
 
     "tsx/esbuild": ["esbuild@0.28.2", "", { "optionalDependencies": { "@esbuild/aix-ppc64": "0.28.2", "@esbuild/android-arm": "0.28.2", "@esbuild/android-arm64": "0.28.2", "@esbuild/android-x64": "0.28.2", "@esbuild/darwin-arm64": "0.28.2", "@esbuild/darwin-x64": "0.28.2", "@esbuild/freebsd-arm64": "0.28.2", "@esbuild/freebsd-x64": "0.28.2", "@esbuild/linux-arm": "0.28.2", "@esbuild/linux-arm64": "0.28.2", "@esbuild/linux-ia32": "0.28.2", "@esbuild/linux-loong64": "0.28.2", "@esbuild/linux-mips64el": "0.28.2", "@esbuild/linux-ppc64": "0.28.2", "@esbuild/linux-riscv64": "0.28.2", "@esbuild/linux-s390x": "0.28.2", "@esbuild/linux-x64": "0.28.2", "@esbuild/netbsd-arm64": "0.28.2", "@esbuild/netbsd-x64": "0.28.2", "@esbuild/openbsd-arm64": "0.28.2", "@esbuild/openbsd-x64": "0.28.2", "@esbuild/openharmony-arm64": "0.28.2", "@esbuild/sunos-x64": "0.28.2", "@esbuild/win32-arm64": "0.28.2", "@esbuild/win32-ia32": "0.28.2", "@esbuild/win32-x64": "0.28.2" }, "bin": { "esbuild": "bin/esbuild" } }, "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA=="],
+
+    "unconfig/quansync": ["quansync@1.0.0", "", {}, "sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA=="],
+
+    "unconfig-core/quansync": ["quansync@1.0.0", "", {}, "sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA=="],
 
     "vieval/@moeru/std": ["@moeru/std@0.1.0-beta.17", "", {}, "sha512-GyLDCKHiqXyO60Wn0+Hc7Tfo/GJQA3pV5FZGkzGhvJM7LQPZDB0tksuJV92LuRF1lG8x78B+8UfVFhVf8xXVfg=="],
 

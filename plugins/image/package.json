@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-image",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Image generation over provider models, with the draw tool.",
   "license": "AGPL-3.0-or-later",

@@ -1,6 +1,7 @@
 {
   "name": "@ravu/root",
   "type": "module",
+  "version": "0.0.1",
   "private": true,
   "packageManager": "bun@1.4.2",
   "workspaces": {
@@ -45,6 +46,7 @@
       "@xsai/text-chat": "1.0.0-beta.14",
       "@xsai/text-messages": "1.0.0-beta.14",
       "@xsai/text-responses": "1.0.0-beta.14",
+      "bumpp": "^12.3.0",
       "cac": "^7.1.0",
       "chat": "4.43.0",
       "chinese-conv": "^4.0.0",
@@ -82,6 +84,7 @@
   },
   "scripts": {
     "build:binary": "bun services/ravu/scripts/generate-builtin-plugins.ts && bun services/ravu/scripts/generate-character-presets.ts && bun build --compile --minify services/ravu/src/cli.ts --outfile dist/ravu --no-compile-autoload-dotenv --no-compile-autoload-bunfig",
+    "bump": "bumpp",
     "dev": "RAVU_HOME=.ravu bun services/ravu/src/cli.ts serve",
     "docs:build": "bun run --filter @ravu/website build",
     "docs:dev": "bun run --filter @ravu/website dev",
@@ -99,6 +102,7 @@
     "@moeru/eslint-config": "catalog:",
     "@moeru/tsconfig": "catalog:",
     "@types/node": "catalog:",
+    "bumpp": "catalog:",
     "cspell": "catalog:",
     "eslint": "catalog:",
     "skills": "catalog:",

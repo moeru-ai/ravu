@@ -1,7 +1,7 @@
 {
   "name": "@ravu/resilience",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "A model that retries transient failures, and a fetch that retries one request, for RAVU.",
   "license": "AGPL-3.0-or-later",

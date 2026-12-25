@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-shell",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Her shell: exec_command, write_stdin and view_image over backend plugins.",
   "license": "AGPL-3.0-or-later",

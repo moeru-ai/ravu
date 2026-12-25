@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-stt",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Speech to text through a provider in @ravu/providers, for the audio she receives.",
   "license": "AGPL-3.0-or-later",

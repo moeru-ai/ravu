@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-memory",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Memory: the Notebook, Recall, search_memory, and the seam for one Memory provider.",
   "license": "AGPL-3.0-or-later",

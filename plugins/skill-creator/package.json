@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-skill-creator",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "The skill-creator Skill, a git commit of her skills at every turn end, and a review after a long turn.",
   "license": "AGPL-3.0-or-later",

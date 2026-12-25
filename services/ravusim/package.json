@@ -1,7 +1,7 @@
 {
   "name": "@ravu/ravusim",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Virtual-clock simulator and vieval harness for RAVU.",
   "license": "AGPL-3.0-or-later",

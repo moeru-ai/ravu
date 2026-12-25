@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-memory-baseline-wiki",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Linked pages she writes about her subjects, in front of her by an index and in the baseline's search.",
   "license": "AGPL-3.0-or-later",

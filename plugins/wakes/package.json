@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-wakes",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Wakes and Crons: reminders she sets for herself, repeating or not.",
   "license": "AGPL-3.0-or-later",

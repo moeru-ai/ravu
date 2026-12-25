@@ -1,7 +1,7 @@
 {
   "name": "@ravu/core",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "RAVU's event-driven Core: an injeca container for plugin modules, the loop and the journal.",
   "license": "AGPL-3.0-or-later",

@@ -1,7 +1,7 @@
 {
   "name": "@ravu/mcp-events",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "SEP-3415 MCP Events, push and poll, on the client and the server.",
   "license": "AGPL-3.0-or-later",

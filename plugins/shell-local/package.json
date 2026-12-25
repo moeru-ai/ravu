@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-shell-local",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Her shell on the machine RAVU runs on.",
   "license": "AGPL-3.0-or-later",

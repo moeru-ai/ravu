@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-web-search",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "The web_search function tool over the search providers in @ravu/providers, for a model with no server-side search.",
   "license": "AGPL-3.0-or-later",

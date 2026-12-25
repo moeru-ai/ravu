@@ -1,7 +1,7 @@
 {
   "name": "@ravu/ravugram",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "ravugram: Telegram as a stdio MCP server, with no model of its own.",
   "license": "AGPL-3.0-or-later",

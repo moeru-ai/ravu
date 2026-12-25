@@ -1,7 +1,7 @@
 {
   "name": "@ravu/providers",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "The built-in model providers RAVU ships, and a model that moves to the next one when one fails.",
   "license": "AGPL-3.0-or-later",

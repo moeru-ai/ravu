@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-shell-ssh",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Her shell on a machine she reaches over SSH.",
   "license": "AGPL-3.0-or-later",

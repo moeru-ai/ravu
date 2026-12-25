@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-memory-baseline",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "The default Memory provider: Raw-RAG over what was said, with keyword and optional vector search.",
   "license": "AGPL-3.0-or-later",

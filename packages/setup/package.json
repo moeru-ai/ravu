@@ -1,7 +1,7 @@
 {
   "name": "@ravu/setup",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "The setup prompts, the service CLI and the RAVU home for RAVU's services.",
   "license": "AGPL-3.0-or-later",

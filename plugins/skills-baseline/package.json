@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-skills-baseline",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "A preset of everyday Skills: handing long work to another agent, documents, places, videos, the weather and reading web pages.",
   "license": "AGPL-3.0-or-later",

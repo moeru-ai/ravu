@@ -4,8 +4,13 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -15,13 +20,22 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - name: Match the tag to services/ravu/package.json
+      - name: Match the tag to every workspace package.json
+        if: github.ref_type == 'tag'
         run: |
-          version=$(sed -n 's/^ *"version": "\([^"]*\)".*/\1/p' services/ravu/package.json)
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match services/ravu/package.json version $version"
-            exit 1
-          fi
+          expected=${GITHUB_REF_NAME#v}
+          fail=0
+          for manifest in package.json packages/*/package.json plugins/*/package.json services/*/package.json scripts/package.json website/package.json; do
+            version=$(sed -n 's/^  "version": "\([^"]*\)".*/\1/p' "$manifest" | head -n 1)
+            if [ -z "$version" ]; then
+              echo "::error::$manifest has no version"
+              fail=1
+            elif [ "$version" != "$expected" ]; then
+              echo "::error::$manifest version $version does not match tag $GITHUB_REF_NAME"
+              fail=1
+            fi
+          done
+          exit $fail
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
@@ -30,6 +44,8 @@ jobs:
       - run: bun run typecheck
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: bun run test
+      - run: bun run spellcheck
+      - run: bun run docs:build
 
   build:
     name: Build and test ${{ matrix.arch }}
@@ -66,6 +82,7 @@ jobs:
 
   release:
     name: Release
+    if: github.ref_type == 'tag'
     needs:
       - check
       - build

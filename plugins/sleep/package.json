@@ -1,7 +1,7 @@
 {
   "name": "@ravu/plugin-sleep",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Sleep: her Rest Need, her night, and the deferral that holds a turn while she sleeps.",
   "license": "AGPL-3.0-or-later",
