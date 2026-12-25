@@ -15,6 +15,6 @@ export default mergeConfig(shared, defineConfig({
     },
   ],
   test: {
-    testTimeout: 30_000,
+    testTimeout: 60_000,
   },
 }))

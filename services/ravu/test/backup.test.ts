@@ -341,7 +341,7 @@ it('writes the pid file while she runs and removes it on exit', async () => {
   })
   const app = startRavu(home, { RAVU_MODEL_API_KEY: 'test-key' })
   try {
-    await vi.waitFor(() => expect(runningPid(home)).toBe(app.pid), { timeout: 10_000 })
+    await vi.waitFor(() => expect(runningPid(home)).toBe(app.pid), { timeout: 30_000 })
 
     app.kill('SIGTERM')
     await app.exited

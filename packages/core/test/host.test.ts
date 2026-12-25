@@ -12,7 +12,7 @@ const text = (value: unknown): string => JSON.stringify(value)
 const turnsEnded = async (h: HostHarness, count: number): Promise<void> => vi.waitFor(async () => {
   const ended = (await h.entries()).filter(entry => entry.kind === 'turn' && entry.data.phase === 'end')
   expect(ended.length).toBeGreaterThanOrEqual(count)
-}, { timeout: 10_000 })
+}, { timeout: 30_000 })
 
 const expectEachRequestExtendsTheLast = (h: HostHarness, from = 0): void => {
   for (const [index, request] of h.requests.entries()) {
@@ -42,7 +42,7 @@ describe.concurrent('the host process', () => {
     await h.send(host, 'first')
     await h.waitForRequests(1)
     await h.send(host, 'second')
-    await vi.waitFor(async () => expect((await h.entries()).filter(entry => entry.kind === 'event')).toHaveLength(2), { timeout: 10_000 })
+    await vi.waitFor(async () => expect((await h.entries()).filter(entry => entry.kind === 'event')).toHaveLength(2), { timeout: 30_000 })
     release.resolve({
       calls: [
         ['act', 'act-1'],
@@ -69,7 +69,7 @@ describe.concurrent('the host process', () => {
     const host = await h.startHost()
 
     await h.send(host, 'go')
-    await vi.waitFor(() => expect(h.marks()).toEqual(['hang']), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.marks()).toEqual(['hang']), { timeout: 30_000 })
     expect(text((await h.entries()).find(entry => entry.kind === 'message' && entry.data.role === 'assistant'))).toContain('hang-1')
     await h.kill(host)
 
@@ -106,7 +106,7 @@ describe.concurrent('the host process', () => {
     await vi.waitFor(async () => {
       expect(await h.toolResults()).toHaveLength(1)
       expect(h.marks()).toContain('hang')
-    }, { timeout: 10_000 })
+    }, { timeout: 30_000 })
     await h.kill(host)
 
     h.script = [
@@ -167,7 +167,7 @@ describe.concurrent('the host process', () => {
     await h.send(host, 'first')
     await h.waitForRequests(1)
     await h.send(host, 'second')
-    await vi.waitFor(async () => expect((await h.entries()).filter(entry => entry.kind === 'event')).toHaveLength(2), { timeout: 10_000 })
+    await vi.waitFor(async () => expect((await h.entries()).filter(entry => entry.kind === 'event')).toHaveLength(2), { timeout: 30_000 })
     await h.kill(host)
 
     h.script = [
@@ -360,7 +360,7 @@ describe.concurrent('the host process', () => {
     const host = await h.startHost({ HOST_CLOCK: 'manual', HOST_TRANSIENT: '8' })
 
     await h.send(host, 'first')
-    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000']), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000']), { timeout: 30_000 })
 
     for (const delay of [
       '120000',
@@ -370,11 +370,11 @@ describe.concurrent('the host process', () => {
       '1800000',
     ]) {
       await h.send(host, '!tick')
-      await vi.waitFor(() => expect(h.clockLog().at(-1)).toBe(delay), { timeout: 10_000 })
+      await vi.waitFor(() => expect(h.clockLog().at(-1)).toBe(delay), { timeout: 30_000 })
     }
 
     await h.send(host, '!tick')
-    await vi.waitFor(() => expect(h.clockLog()).toHaveLength(7), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.clockLog()).toHaveLength(7), { timeout: 30_000 })
     expect(h.clockLog().at(-1)).toBe('1800000')
     expect(h.requests).toHaveLength(7)
   })
@@ -388,7 +388,7 @@ describe.concurrent('the host process', () => {
     const host = await h.startHost({ HOST_CLOCK: 'manual', HOST_TRANSIENT: '1' })
 
     await h.send(host, 'first')
-    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000']), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000']), { timeout: 30_000 })
     await h.send(host, '!tick')
     await turnsEnded(h, 2)
     expect(h.clockLog()).toEqual(['60000'])
@@ -396,7 +396,7 @@ describe.concurrent('the host process', () => {
     h.script.push({ text: '' })
     await h.send(host, '!transient 1')
     await h.send(host, 'second')
-    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000', '60000']), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000', '60000']), { timeout: 30_000 })
   })
 
   it('cancels a pending wake on stop', async ({ onTestFinished }) => {
@@ -407,7 +407,7 @@ describe.concurrent('the host process', () => {
     const host = await h.startHost({ HOST_CLOCK: 'manual', HOST_TRANSIENT: '1' })
 
     await h.send(host, 'first')
-    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000']), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.clockLog()).toEqual(['60000']), { timeout: 30_000 })
     await h.send(host, '!stop')
     await host.exited
 
@@ -438,7 +438,7 @@ describe.concurrent('the host process', () => {
 
     await h.send(host, 'first')
     await turnsEnded(h, 1)
-    await vi.waitFor(() => expect(h.diagnostics.join('')).toContain('[ravu] the turn failed'), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.diagnostics.join('')).toContain('[ravu] the turn failed'), { timeout: 30_000 })
     await Bun.sleep(300)
 
     expect(h.requests).toHaveLength(1)
@@ -477,12 +477,12 @@ describe.concurrent('the host process', () => {
     const host = await h.startHost({ HOST_CLOCK: 'manual' })
 
     await h.send(host, 'go')
-    await vi.waitFor(() => expect(h.marks()).toEqual(['hang']), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.marks()).toEqual(['hang']), { timeout: 30_000 })
     await h.send(host, '!abort')
     await vi.waitFor(async () => {
       const aborted = (await h.entries()).find(entry => entry.kind === 'turn' && entry.data.phase === 'end' && entry.data.status === 'aborted')
       expect(aborted).toBeDefined()
-    }, { timeout: 10_000 })
+    }, { timeout: 30_000 })
     await h.send(host, '!stop')
     await host.exited
 

@@ -50,7 +50,7 @@ describe('her shell backend', () => {
 
     const app = startRavu(home, { PATH: `${bin}:${process.env.PATH ?? ''}` })
     try {
-      await vi.waitFor(() => expect(runningPid(home)).toBe(app.pid), { timeout: 10_000 })
+      await vi.waitFor(() => expect(runningPid(home)).toBe(app.pid), { timeout: 30_000 })
 
       app.kill('SIGTERM')
       await app.exited

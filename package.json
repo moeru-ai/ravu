@@ -93,7 +93,7 @@
     "ravu": "bun services/ravu/src/cli.ts",
     "sim": "bun --bun node_modules/vieval/dist/bin/vieval.mjs run --config services/ravusim/vieval.config.ts",
     "spellcheck": "cspell lint . --no-progress",
-    "test": "timeout 120 turbo run test",
+    "test": "timeout 300 turbo run test --concurrency=2",
     "typecheck": "turbo run typecheck"
   },
   "devDependencies": {

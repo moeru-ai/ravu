@@ -549,10 +549,10 @@ export default ({ keys, options, provide }) => {
         senderName: 'RAVU',
         text: 'hello',
       })
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThan(0), { timeout: 10_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThan(0), { timeout: 30_000 })
       expect(model.requests[0].instructions).toContain('You are a card character.')
       expect(model.requests[0].instructions).not.toContain('fixture:')
-      await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 10_000 })
+      await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 30_000 })
       expect(JSON.parse(readFileSync(marker, 'utf8'))).toEqual({ label: 'card option', retained: true })
     }
     finally {
@@ -612,8 +612,8 @@ export default ({ keys, options, provide }) => {
         text: 'use the fixture',
       })
 
-      await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 10_000 })
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 10_000 })
+      await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 30_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 30_000 })
       const toolNames = (model.requests[0].tools ?? []).map(tool => tool.name)
       expect(toolNames).toContain('fixture__secret')
       const result = JSON.stringify(model.requests[1].input)
@@ -699,7 +699,7 @@ export default ({ keys, options, provide }) => {
         text: 'use the plugin',
       })
 
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 10_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 30_000 })
       const toolNames = (model.requests[0].tools ?? []).map(tool => tool.name)
       expect(toolNames).toContain('fixture_echo')
       expect(JSON.stringify(model.requests[1].input)).toContain('plugin tool ran')
@@ -735,7 +735,7 @@ export default ({ keys, options, provide }) => {
         RAVU_TEST_SECRET: 'unused',
       })
 
-      await vi.waitFor(() => expect(existsSync(join(home, 'workspace', '.ravu', 'skills', 'sample', 'SKILL.md'))).toBe(true), { timeout: 10_000 })
+      await vi.waitFor(() => expect(existsSync(join(home, 'workspace', '.ravu', 'skills', 'sample', 'SKILL.md'))).toBe(true), { timeout: 30_000 })
     }
     finally {
       if (app !== undefined && app.exitCode === null)

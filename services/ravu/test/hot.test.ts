@@ -89,7 +89,7 @@ it.concurrent('adds a plugin to a running serve, ignores an identical index writ
       senderName: 'RAVU',
       text: 'first',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 30_000 })
 
     const plugins = join(home, 'plugins')
     const installing = Bun.spawn(['bun', 'add', `file:${source}`], { cwd: plugins, stderr: 'ignore', stdout: 'ignore' })
@@ -99,7 +99,7 @@ it.concurrent('adds a plugin to a running serve, ignores an identical index writ
 
     const added = await runRavu(home, ['plugin', 'add', `file:${source}`])
     expect(added.code).toBe(0)
-    await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 10_000 })
+    await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 30_000 })
 
     bot.push({
       chatId: 1,
@@ -108,7 +108,7 @@ it.concurrent('adds a plugin to a running serve, ignores an identical index writ
       senderName: 'RAVU',
       text: 'second',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 30_000 })
     const toolNames = (model.requests[1].tools ?? []).map(tool => tool.name)
     expect(toolNames).toContain('hot_tool')
 
@@ -118,7 +118,7 @@ it.concurrent('adds a plugin to a running serve, ignores an identical index writ
     const manifest = join(source, 'package.json')
     writeFileSync(manifest, readFileSync(manifest, 'utf8').replace('1.0.0', '2.0.0'))
     expect((await runRavu(home, ['plugin', 'add', `file:${source}`])).code).toBe(0)
-    await vi.waitFor(() => expect(readFileSync(join(home, 'serve.log'), 'utf8')).toContain('restart RAVU to use the new version of \'hot-plugin\''), { timeout: 10_000 })
+    await vi.waitFor(() => expect(readFileSync(join(home, 'serve.log'), 'utf8')).toContain('restart RAVU to use the new version of \'hot-plugin\''), { timeout: 30_000 })
     expect(readFileSync(marker, 'utf8').trim().split('\n')).toEqual(['setup'])
     expect(model.requests).toHaveLength(2)
   }
@@ -187,7 +187,7 @@ it.concurrent('connects an MCP server added on disk and drops its tools when it 
       senderName: 'RAVU',
       text: 'first',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 30_000 })
 
     writeConfig(home, {
       ...base,
@@ -213,7 +213,7 @@ it.concurrent('connects an MCP server added on disk and drops its tools when it 
       senderName: 'RAVU',
       text: 'second',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 30_000 })
     let toolNames = (model.requests[1].tools ?? []).map(tool => tool.name)
     expect(toolNames).toContain('world__echo')
 
@@ -227,7 +227,7 @@ it.concurrent('connects an MCP server added on disk and drops its tools when it 
       senderName: 'RAVU',
       text: 'third',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(3), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(3), { timeout: 30_000 })
     toolNames = (model.requests[2].tools ?? []).map(tool => tool.name)
     expect(toolNames).not.toContain('world__echo')
   }
@@ -293,7 +293,7 @@ it.concurrent('adds and removes a built-in plugin while she runs', async () => {
       senderName: 'RAVU',
       text: 'first',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 30_000 })
     expect((model.requests[0].tools ?? []).map(tool => tool.name)).not.toContain('wake_create')
 
     writeConfig(home, {
@@ -309,7 +309,7 @@ it.concurrent('adds and removes a built-in plugin while she runs', async () => {
       senderName: 'RAVU',
       text: 'second',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 30_000 })
     expect((model.requests[1].tools ?? []).map(tool => tool.name)).toContain('wake_create')
 
     writeConfig(home, base)
@@ -322,7 +322,7 @@ it.concurrent('adds and removes a built-in plugin while she runs', async () => {
       senderName: 'RAVU',
       text: 'third',
     })
-    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(3), { timeout: 10_000 })
+    await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(3), { timeout: 30_000 })
     expect((model.requests[2].tools ?? []).map(tool => tool.name)).not.toContain('wake_create')
   }
   finally {

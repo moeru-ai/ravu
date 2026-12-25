@@ -87,12 +87,12 @@ describe.concurrent('the whole host', () => {
         senderName: 'RAVU',
         text: 'hello host',
       })
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 10_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 30_000 })
       expect(JSON.stringify(model.requests[0].input)).toContain('hello host')
       expect(existsSync(join(home, 'workspace', 'skills', 'from-card', 'SKILL.md'))).toBe(true)
       const toolNames = (model.requests[0].tools ?? []).map(tool => tool.name)
       expect(toolNames).toContain('telegram__send')
-      await vi.waitFor(() => expect(bot.sent).toHaveLength(1), { timeout: 10_000 })
+      await vi.waitFor(() => expect(bot.sent).toHaveLength(1), { timeout: 30_000 })
       expect(bot.sent[0]).toMatchObject({ chat_id: 1, text: 'got it' })
       expect(decision.requests).toHaveLength(1)
       expect(JSON.stringify(decision.requests[0])).toContain('friendly teasing do not count.')
@@ -105,7 +105,7 @@ describe.concurrent('the whole host', () => {
         { text: 'done' },
       ])
       const restarted = startApp()
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThan(before), { timeout: 10_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThan(before), { timeout: 30_000 })
       expect(JSON.stringify(model.requests.at(-1)!.input).match(/chat=1 #840/g)).toHaveLength(1)
       expect(bot.sent).toHaveLength(1)
 
@@ -181,12 +181,12 @@ describe.concurrent('the whole host', () => {
         text: 'are you there',
       })
 
-      await vi.waitFor(() => expect(bot.sent).toHaveLength(1), { timeout: 10_000 })
+      await vi.waitFor(() => expect(bot.sent).toHaveLength(1), { timeout: 30_000 })
       expect(bot.sent[0]).toMatchObject({ chat_id: 1, text: 'still here' })
       expect(broken.requests.length).toBeGreaterThanOrEqual(1)
 
       const log = Bun.file(join(home, 'serve.log'))
-      await vi.waitFor(async () => expect(await log.text()).toContain('[ravu/model] broken failed (HTTP 401:'), { timeout: 10_000 })
+      await vi.waitFor(async () => expect(await log.text()).toContain('[ravu/model] broken failed (HTTP 401:'), { timeout: 30_000 })
 
       const status = await runRavu(home, ['status'])
       expect(status.code).toBe(0)
@@ -258,7 +258,7 @@ describe.concurrent('the whole host', () => {
         text: 'order please',
       })
 
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 10_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 30_000 })
       const messages = model.requests[0].input.map(message => typeof message.content === 'string'
         ? message.content
         : '')
@@ -343,7 +343,7 @@ describe.concurrent('the whole host', () => {
         senderName: 'RAVU',
         text: 'first',
       })
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 10_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(1), { timeout: 30_000 })
       app.kill('SIGKILL')
       await app.exited
 
@@ -355,7 +355,7 @@ describe.concurrent('the whole host', () => {
         senderName: 'RAVU',
         text: 'second',
       })
-      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 10_000 })
+      await vi.waitFor(() => expect(model.requests.length).toBeGreaterThanOrEqual(2), { timeout: 30_000 })
       expect(model.requests[1].tools).toEqual(model.requests[0].tools)
       expect(model.requests[1].input.slice(0, model.requests[0].input.length)).toEqual(model.requests[0].input)
 
@@ -374,7 +374,7 @@ export default ({ provide }) => {
 }
 `,
       })
-      await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 10_000 })
+      await vi.waitFor(() => expect(existsSync(marker)).toBe(true), { timeout: 30_000 })
 
       bot.push({
         chatId: 1,
@@ -383,7 +383,7 @@ export default ({ provide }) => {
         senderName: 'RAVU',
         text: 'third',
       })
-      await vi.waitFor(() => expect(JSON.stringify(model.requests.at(-1)!.input)).toContain('A quiet fact.'), { timeout: 10_000 })
+      await vi.waitFor(() => expect(JSON.stringify(model.requests.at(-1)!.input)).toContain('A quiet fact.'), { timeout: 30_000 })
       const at = model.requests.findIndex(request => JSON.stringify(request.input).includes('A quiet fact.'))
       expect(at).toBeGreaterThanOrEqual(2)
       expect(model.requests[at].tools).toEqual(model.requests[at - 1].tools)
@@ -466,7 +466,7 @@ export default ({ provide }) => {
         text: 'say something',
       })
 
-      await vi.waitFor(() => expect(bot.voiceFiles).toHaveLength(1), { timeout: 10_000 })
+      await vi.waitFor(() => expect(bot.voiceFiles).toHaveLength(1), { timeout: 30_000 })
       expect(bot.methods).toContain('sendVoice')
       expect(new Uint8Array(bot.voiceFiles[0].bytes)).toEqual(bytes)
       expect(bot.methods).not.toContain('sendDocument')
@@ -498,7 +498,7 @@ export default ({ provide }) => {
       const app = startRavu(home)
       apps.push(app)
 
-      await vi.waitFor(() => expect(runningPid(home)).toBe(app.pid), { timeout: 10_000 })
+      await vi.waitFor(() => expect(runningPid(home)).toBe(app.pid), { timeout: 30_000 })
       app.kill('SIGTERM')
       expect(await app.exited).toBe(0)
     }

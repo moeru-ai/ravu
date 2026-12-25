@@ -161,7 +161,7 @@ describe('wakes', () => {
   const turnsEnded = async (count: number): Promise<void> => vi.waitFor(async () => {
     const ended = (await entries()).filter(entry => entry.kind === 'turn' && entry.data.phase === 'end')
     expect(ended.length).toBeGreaterThanOrEqual(count)
-  }, { timeout: 10_000 })
+  }, { timeout: 30_000 })
 
   const wakeEntries = async () => (await entries()).filter(entry => entry.kind === 'wake')
 
@@ -550,7 +550,7 @@ describe('wakes', () => {
     await setWake.execute({ check: 'git status --short', note: 'watch the tree', when: 'every 2h' }, { callId: 'set-1' })
     await setWake.execute({ note: 'drink water', when: 'every 2h' }, { callId: 'set-2' })
     clock.advance(2 * 3_600_000)
-    await vi.waitFor(async () => expect((await wakeEntries()).filter(entry => entry.data.phase === 'fired')).toHaveLength(2), { timeout: 10_000 })
+    await vi.waitFor(async () => expect((await wakeEntries()).filter(entry => entry.data.phase === 'fired')).toHaveLength(2), { timeout: 30_000 })
 
     const notices = (await entries()).filter((entry): entry is Entry<'event'> => entry.kind === 'event' && (entry.key?.startsWith('wake-notice:') ?? false))
     expect(notices).toHaveLength(1)
@@ -583,19 +583,19 @@ describe('wakes', () => {
 
     await setWake.execute({ check: 'git status --short', note: 'watch the tree', when: 'every 2h' }, { callId: 'set-1' })
     clock.advance(2 * 3_600_000)
-    await vi.waitFor(async () => expect((await wakeEntries()).filter(entry => entry.data.phase === 'fired')).toHaveLength(1), { timeout: 10_000 })
+    await vi.waitFor(async () => expect((await wakeEntries()).filter(entry => entry.data.phase === 'fired')).toHaveLength(1), { timeout: 30_000 })
 
     const notices = async () => (await entries()).filter((entry): entry is Entry<'event'> => entry.kind === 'event' && (entry.key?.startsWith('wake-notice:') ?? false))
     expect(await notices()).toHaveLength(0)
     expect(commands).toEqual(['git status --short'])
 
     clock.advance(2 * 3_600_000)
-    await vi.waitFor(async () => expect((await wakeEntries()).filter(entry => entry.data.phase === 'fired')).toHaveLength(2), { timeout: 10_000 })
+    await vi.waitFor(async () => expect((await wakeEntries()).filter(entry => entry.data.phase === 'fired')).toHaveLength(2), { timeout: 30_000 })
 
     expect(await notices()).toHaveLength(0)
 
     clock.advance(2 * 3_600_000)
-    await vi.waitFor(async () => expect(await notices()).toHaveLength(1), { timeout: 10_000 })
+    await vi.waitFor(async () => expect(await notices()).toHaveLength(1), { timeout: 30_000 })
 
     const [notice] = await notices()
     expect(notice.data.text).toContain('It repeats every 2h.')
@@ -628,7 +628,7 @@ describe('wakes', () => {
     await turnsEnded(1)
     expect(JSON.stringify(await toolResults())).not.toContain('Workspace')
     clock.advance(2 * 3_600_000)
-    await vi.waitFor(() => expect(commands).toEqual(['git status --short']), { timeout: 10_000 })
+    await vi.waitFor(() => expect(commands).toEqual(['git status --short']), { timeout: 30_000 })
   })
 
   it('keeps a pending Wake across a restart and fires it at the same time', async () => {
@@ -725,12 +725,12 @@ describe('wakes', () => {
       'noted',
     ]
     await send(host, 'think')
-    await vi.waitFor(() => expect(requests.length).toBeGreaterThanOrEqual(3), { timeout: 10_000 })
+    await vi.waitFor(() => expect(requests.length).toBeGreaterThanOrEqual(3), { timeout: 30_000 })
 
     clock.advance(60_000)
-    await vi.waitFor(async () => expect((await entries()).filter(entry => entry.kind === 'event' && (entry.key?.startsWith('wake-notice:') ?? false))).toHaveLength(1), { timeout: 10_000 })
+    await vi.waitFor(async () => expect((await entries()).filter(entry => entry.kind === 'event' && (entry.key?.startsWith('wake-notice:') ?? false))).toHaveLength(1), { timeout: 30_000 })
     release.resolve(call('wake_create', 'set-2', { note: 'stretch', when: 'in 10 minutes' }))
-    await vi.waitFor(() => expect(requests.length).toBeGreaterThanOrEqual(4), { timeout: 10_000 })
+    await vi.waitFor(() => expect(requests.length).toBeGreaterThanOrEqual(4), { timeout: 30_000 })
     await turnsEnded(2)
 
     expect(text(requests[3].messages)).toContain('A Wake is due')

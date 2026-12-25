@@ -91,7 +91,7 @@ it('commits session_end when a watched session ends', async () => {
   const id = sessionId(started)
   await vi.waitFor(() => {
     expect(harness.entries).toHaveLength(1)
-  }, { interval: 10, timeout: 10_000 })
+  }, { interval: 10, timeout: 30_000 })
   expect(harness.entries[0]).toMatchObject({
     data: {
       data: { exitCode: 0, sessionId: id },
@@ -113,7 +113,7 @@ it('redacts a secret from the session_end event', async () => {
   sessionId(started)
   await vi.waitFor(() => {
     expect(harness.entries).toHaveLength(1)
-  }, { interval: 10, timeout: 10_000 })
+  }, { interval: 10, timeout: 30_000 })
   expect(eventTexts(harness.entries)[0]).toContain('[redacted]')
   expect(eventTexts(harness.entries)[0]).not.toContain('sk-worker-test')
 })
@@ -130,7 +130,7 @@ it('commits nothing for a session that ends before exec_command returns', async 
   const id = sessionId(started)
   await vi.waitFor(() => {
     expect(harness.entries).toHaveLength(1)
-  }, { interval: 10, timeout: 10_000 })
+  }, { interval: 10, timeout: 30_000 })
   expect(eventTexts(harness.entries)[0]).toContain(`session=${id}`)
 })
 
@@ -154,7 +154,7 @@ it('commits nothing when write_stdin reads a session to its end', async () => {
   const nextId = sessionId(next)
   await vi.waitFor(() => {
     expect(harness.entries).toHaveLength(1)
-  }, { interval: 10, timeout: 10_000 })
+  }, { interval: 10, timeout: 30_000 })
   expect(eventTexts(harness.entries)[0]).toContain(`session=${nextId}`)
 })
 

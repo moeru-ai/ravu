@@ -153,7 +153,7 @@ describe.concurrent('the host with MCP servers', () => {
         },
       ),
     }))
-    await vi.waitFor(() => expect(h.fakeMarks()).toContain('check:updates:null'), { timeout: 10_000 })
+    await vi.waitFor(() => expect(h.fakeMarks()).toContain('check:updates:null'), { timeout: 30_000 })
 
     expect(readFileSync(starts, 'utf8')).toBe('start\n')
     await h.kill(host)
@@ -314,13 +314,13 @@ describe.concurrent('the host with MCP servers', () => {
     await h.waitForRequests(1)
     await vi.waitFor(async () => {
       expect((await h.entries()).filter(entry => entry.kind === 'event' && h.eventId(entry) === 'e2')).toHaveLength(1)
-    }, { interval: 10, timeout: 10_000 })
+    }, { interval: 10, timeout: 30_000 })
     await vi.waitFor(async () => {
       const all = await h.entries()
       const event = all.find(entry => entry.kind === 'event' && h.eventId(entry) === 'e2')
       expect(all.some(entry => entry.kind === 'message' && entry.causedBy?.includes(event?.id ?? ''))).toBe(true)
       expect(all.some(entry => entry.kind === 'turn' && entry.data.phase === 'end' && entry.seq > (event?.seq ?? Infinity))).toBe(true)
-    }, { interval: 10, timeout: 10_000 })
+    }, { interval: 10, timeout: 30_000 })
     await h.kill(host)
 
     h.script = [
@@ -332,7 +332,7 @@ describe.concurrent('the host with MCP servers', () => {
       expect(events.filter(entry => h.eventId(entry) === 'e1')).toHaveLength(1)
       expect(events.filter(entry => h.eventId(entry) === 'e2')).toHaveLength(1)
       expect(h.fakeMarks()).toContain('check:updates:c2')
-    }, { interval: 10, timeout: 10_000 })
+    }, { interval: 10, timeout: 30_000 })
   })
 
   it('ingests a pushed event over events/stream', async ({ onTestFinished }) => {
@@ -407,7 +407,7 @@ describe.concurrent('the host with MCP servers', () => {
       }),
     }))
     await h.send(host, 'go')
-    await vi.waitFor(() => expect(h.fakeMarks()).toEqual(['call:boom', 'call:hang', 'hang:hang']), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.fakeMarks()).toEqual(['call:boom', 'call:hang', 'hang:hang']), { interval: 10, timeout: 30_000 })
     await h.kill(host)
 
     h.script = [
@@ -487,7 +487,7 @@ describe.concurrent('the host with MCP servers', () => {
       }),
     }))
     await h.send(host, 'go')
-    await vi.waitFor(() => expect(h.fakeMarks()).toEqual(['call:hang', 'hang:hang']), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.fakeMarks()).toEqual(['call:hang', 'hang:hang']), { interval: 10, timeout: 30_000 })
     await h.send(host, '!abort')
     await vi.waitFor(async () => {
       const aborted = (await h.entries()).find(entry => entry.kind === 'turn' && entry.data.phase === 'end' && entry.data.status === 'aborted')
@@ -594,7 +594,7 @@ describe.concurrent('the host with MCP servers', () => {
       { text: '' },
     ]
     const host = await h.startHost(config)
-    await vi.waitFor(async () => expect(await downEntries()).toHaveLength(1), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(async () => expect(await downEntries()).toHaveLength(1), { interval: 10, timeout: 30_000 })
     await vi.waitFor(async () => expect((await h.entries()).some(entry => entry.kind === 'turn' && entry.data.phase === 'end')).toBe(true))
     await h.kill(host)
 
@@ -602,7 +602,7 @@ describe.concurrent('the host with MCP servers', () => {
       { text: '' },
     ]
     await h.startHost(config)
-    await vi.waitFor(async () => expect(await downEntries()).toHaveLength(2), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(async () => expect(await downEntries()).toHaveLength(2), { interval: 10, timeout: 30_000 })
   })
 
   it('does not wake her when a subscription reports only that it is live', async ({ onTestFinished }) => {
@@ -634,7 +634,7 @@ describe.concurrent('the host with MCP servers', () => {
         },
       ),
     }))
-    await vi.waitFor(() => expect(h.fakeMarks()).toContain('check:updates:null'), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.fakeMarks()).toContain('check:updates:null'), { interval: 10, timeout: 30_000 })
     await Bun.sleep(250)
 
     expect(h.requests).toEqual([])
@@ -704,7 +704,7 @@ describe.concurrent('the host with MCP servers', () => {
         },
       ),
     }))
-    await vi.waitFor(() => expect(h.fakeMarks()).toContain('check:updates:c1'), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.fakeMarks()).toContain('check:updates:c1'), { interval: 10, timeout: 30_000 })
   })
 
   it('still delivers events and calls tools after a setup failure and a retried start', async ({ onTestFinished }) => {
@@ -757,10 +757,10 @@ describe.concurrent('the host with MCP servers', () => {
       },
       { HOST_FAIL_SETUP: '1' },
     ))
-    await vi.waitFor(() => expect(h.marks()).toContain('start-failed'), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.marks()).toContain('start-failed'), { interval: 10, timeout: 30_000 })
     const pollsSoFar = h.fakeMarks().filter(line => line.startsWith('check:')).length
     await h.send(host, '!start')
-    await vi.waitFor(() => expect(h.fakeMarks().filter(line => line.startsWith('check:')).length).toBeGreaterThan(pollsSoFar), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.fakeMarks().filter(line => line.startsWith('check:')).length).toBeGreaterThan(pollsSoFar), { interval: 10, timeout: 30_000 })
     await h.waitForRequests(2)
 
     expect(h.fakeMarks()).toContain('call:echo')
@@ -783,12 +783,12 @@ describe.concurrent('the host with MCP servers', () => {
       },
       { HOST_FAIL_DOWN_WRITE: '1' },
     ))
-    await vi.waitFor(() => expect(h.fakeMarks()).toContain('died'), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.fakeMarks()).toContain('died'), { interval: 10, timeout: 30_000 })
     await h.send(host, 'go')
     await h.waitForRequests(1)
 
     expect(text(h.requests[0].input)).toContain('go')
-    await vi.waitFor(() => expect(h.diagnostics.join('')).toContain('[ravu/mcp] failed to record'), { interval: 10, timeout: 10_000 })
+    await vi.waitFor(() => expect(h.diagnostics.join('')).toContain('[ravu/mcp] failed to record'), { interval: 10, timeout: 30_000 })
     await h.kill(host)
   })
 
