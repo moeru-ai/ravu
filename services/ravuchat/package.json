@@ -1,0 +1,63 @@
+{
+  "name": "@ravu/ravuchat",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ravuchat: Chat SDK on Discord, Slack and Matrix as a stdio MCP server, with no model of its own.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": false,
+    "erase": "erase_message",
+    "name": "ravuchat",
+    "mcpServers": {
+      "ravuchat": {
+        "args": [
+          "mcp",
+          "ravuchat"
+        ],
+        "command": "ravu",
+        "env": {
+          "RAVU_CONFIG_HOME": "${RAVU_CONFIG_HOME}",
+          "RAVU_HOME": "${RAVU_HOME}"
+        },
+        "subscriptions": [
+          {
+            "delivery": "push",
+            "name": "message"
+          }
+        ]
+      }
+    },
+    "setup": "./src/setup.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ravuchat": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@beeper/chat-adapter-matrix": "catalog:",
+    "@chat-adapter/discord": "catalog:",
+    "@chat-adapter/slack": "catalog:",
+    "@clack/prompts": "catalog:",
+    "@modelcontextprotocol/server": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/mcp-events": "workspace:",
+    "@ravu/setup": "workspace:",
+    "chat": "catalog:",
+    "smol-toml": "catalog:",
+    "xdg-basedir": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@types/bun": "catalog:"
+  }
+}

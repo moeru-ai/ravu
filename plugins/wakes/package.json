@@ -1,0 +1,35 @@
+{
+  "name": "@ravu/plugin-wakes",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Wakes and Crons: reminders she sets for herself, repeating or not.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": true,
+    "plugin": "./src/index.ts",
+    "status": "./src/state.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/journal": "workspace:",
+    "@ravu/plugin-shell": "workspace:",
+    "@xsai/text": "catalog:",
+    "croner": "catalog:",
+    "entities": "catalog:",
+    "injeca": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@ravu/plugin-shell-local",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Her shell on the machine RAVU runs on.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "plugin": "./src/index.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ravu/core": "workspace:",
+    "@ravu/plugin-shell": "workspace:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  }
+}

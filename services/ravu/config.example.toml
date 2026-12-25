@@ -1,0 +1,16 @@
+model = "gpt-4.1-mini"
+model_provider = "openai"
+context_window = 128000
+time_zone = "Asia/Tokyo"
+
+[plugins.shell]
+backend = "docker"
+
+[plugins.shell-docker]
+env = { OPENAI_API_KEY = "${OPENAI_API_KEY}" }
+# display = true
+# cua = false
+
+[[fallback_models]]
+model = "deepseek-flash"
+model_provider = "deepseek"

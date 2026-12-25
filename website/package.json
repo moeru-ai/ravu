@@ -1,0 +1,20 @@
+{
+  "name": "@ravu/website",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "vitepress build",
+    "dev": "vitepress dev",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@radix-ui/colors": "catalog:",
+    "@voidzero-dev/vitepress-theme": "catalog:",
+    "gsap": "catalog:",
+    "lenis": "catalog:",
+    "vitepress": "catalog:",
+    "vitepress-plugin-llms": "catalog:",
+    "vue": "catalog:"
+  }
+}

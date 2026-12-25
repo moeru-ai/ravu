@@ -1,0 +1,28 @@
+{
+  "name": "@ravu/plugin-skills-baseline",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A preset of everyday Skills: handing long work to another agent, documents, places, videos, the weather and reading web pages.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": true,
+    "skills": [
+      "delegate",
+      "documents",
+      "places",
+      "video",
+      "weather",
+      "web-pages"
+    ]
+  },
+  "exports": {
+    "./delegate/SKILL.md": "./delegate/SKILL.md",
+    "./documents/SKILL.md": "./documents/SKILL.md",
+    "./places/SKILL.md": "./places/SKILL.md",
+    "./video/SKILL.md": "./video/SKILL.md",
+    "./weather/SKILL.md": "./weather/SKILL.md",
+    "./web-pages/SKILL.md": "./web-pages/SKILL.md",
+    "./package.json": "./package.json"
+  }
+}

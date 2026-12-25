@@ -1,0 +1,34 @@
+{
+  "name": "@ravu/plugin-memory",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Memory: the Notebook, Recall, search_memory, and the seam for one Memory provider.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": true,
+    "plugin": "./src/index.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/journal": "workspace:",
+    "@xsai/text": "catalog:",
+    "entities": "catalog:",
+    "injeca": "catalog:",
+    "p-timeout": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@xsai/decide": "catalog:"
+  }
+}

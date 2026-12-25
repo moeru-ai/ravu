@@ -1,0 +1,22 @@
+{
+  "name": "@ravu/mcp-events",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SEP-3415 MCP Events, push and poll, on the client and the server.",
+  "license": "AGPL-3.0-or-later",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@modelcontextprotocol/server": "catalog:",
+    "@moeru/std": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  }
+}

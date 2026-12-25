@@ -1,0 +1,73 @@
+{
+  "name": "@ravu/ravu",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The program that runs her: a character, a model, a Journal and her Capabilities.",
+  "license": "AGPL-3.0-or-later",
+  "exports": {
+    "./internal": "./src/internal.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ravu": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "bun run src/cli.ts serve",
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:",
+    "@moeru/cliff": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/journal": "workspace:",
+    "@ravu/plugin-bond": "workspace:",
+    "@ravu/plugin-feelings": "workspace:",
+    "@ravu/plugin-glance": "workspace:",
+    "@ravu/plugin-guard": "workspace:",
+    "@ravu/plugin-image": "workspace:",
+    "@ravu/plugin-memory": "workspace:",
+    "@ravu/plugin-memory-baseline": "workspace:",
+    "@ravu/plugin-memory-baseline-dreaming": "workspace:",
+    "@ravu/plugin-memory-baseline-wiki": "workspace:",
+    "@ravu/plugin-memory-hindsight": "workspace:",
+    "@ravu/plugin-memory-honcho": "workspace:",
+    "@ravu/plugin-needs": "workspace:",
+    "@ravu/plugin-shell": "workspace:",
+    "@ravu/plugin-shell-docker": "workspace:",
+    "@ravu/plugin-shell-local": "workspace:",
+    "@ravu/plugin-shell-ssh": "workspace:",
+    "@ravu/plugin-skill-creator": "workspace:",
+    "@ravu/plugin-skills-baseline": "workspace:",
+    "@ravu/plugin-sleep": "workspace:",
+    "@ravu/plugin-stt": "workspace:",
+    "@ravu/plugin-tts": "workspace:",
+    "@ravu/plugin-wakes": "workspace:",
+    "@ravu/plugin-web-search": "workspace:",
+    "@ravu/providers": "workspace:",
+    "@ravu/ravuchat": "workspace:",
+    "@ravu/ravufeed": "workspace:",
+    "@ravu/ravugram": "workspace:",
+    "@ravu/ravuhome": "workspace:",
+    "@ravu/resilience": "workspace:",
+    "@ravu/setup": "workspace:",
+    "@xsai/decide": "catalog:",
+    "@xsai/text": "catalog:",
+    "@xsai/text-chat": "catalog:",
+    "@xsai/text-messages": "catalog:",
+    "@xsai/text-responses": "catalog:",
+    "cac": "catalog:",
+    "croner": "catalog:",
+    "skills": "catalog:",
+    "smol-toml": "catalog:",
+    "xdg-basedir": "catalog:",
+    "xsai-codex": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server": "catalog:",
+    "@types/bun": "catalog:"
+  }
+}

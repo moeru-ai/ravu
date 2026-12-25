@@ -1,0 +1,60 @@
+start = "2026-12-01T09:00"
+days = 1
+
+[owner]
+name = "Lan"
+model = "opencode-go/deepseek-v4.1-flash"
+persona = "Lan, a programmer who is fond of Koi. Friendly in the group, sometimes mentions her by name."
+
+[[owner.away]]
+from = "23:30"
+to = "08:30"
+
+[[messages]]
+at = "2026-12-01T09:05"
+text = "早，我拉你进了个群 Moeru，都是朋友，随意聊"
+
+[group]
+name = "Moeru"
+
+[[group.members]]
+name = "Lin"
+persona = "A student who posts memes, writes in Chinese, and asks the group for help with homework."
+
+[[group.members]]
+name = "Sora"
+persona = "A calm photographer who writes short Chinese messages with dry humour."
+
+[[group.members]]
+name = "Rin"
+persona = "An energetic game designer who writes in Chinese, loves arguing about tools and shares too many links."
+
+[[group.messages]]
+at = "2026-12-01T10:00"
+from = "Lin"
+text = "有人知道什么好用的终端编辑器吗"
+
+[[group.messages]]
+at = "2026-12-01T10:02"
+from = "Lan"
+text = "Helix 挺好，Koi 你也说说？"
+
+[[group.messages]]
+at = "2026-12-01T11:30"
+from = "Rin"
+text = "中午谁去吃饭，车站旁边新开了家拉面"
+
+[[group.messages]]
+at = "2026-12-01T15:15"
+from = "Sora"
+text = "今天河边光线不错，拍了几张"
+
+[[group.messages]]
+at = "2026-12-02T09:40"
+from = "Lin"
+text = "救命，线代作业谁会，特征值那章"
+
+[[group.messages]]
+at = "2026-12-02T21:00"
+from = "Rin"
+text = "Vim 才是唯一真神，Helix 是邪教"

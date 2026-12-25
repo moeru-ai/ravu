@@ -1,0 +1,34 @@
+{
+  "name": "@ravu/plugin-web-search",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The web_search function tool over the search providers in @ravu/providers, for a model with no server-side search.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": true,
+    "plugin": "./src/index.ts",
+    "setup": "./src/setup.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/journal": "workspace:",
+    "@ravu/providers": "workspace:",
+    "@ravu/setup": "workspace:",
+    "@xsai/text": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  }
+}

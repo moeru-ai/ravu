@@ -1,0 +1,32 @@
+{
+  "name": "@ravu/plugin-sleep",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sleep: her Rest Need, her night, and the deferral that holds a turn while she sleeps.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": true,
+    "plugin": "./src/index.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/journal": "workspace:",
+    "@ravu/plugin-wakes": "workspace:",
+    "@xsai/text": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@xsai/decide": "catalog:"
+  }
+}

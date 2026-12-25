@@ -1,0 +1,33 @@
+{
+  "name": "@ravu/providers",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The built-in model providers RAVU ships, and a model that moves to the next one when one fails.",
+  "license": "AGPL-3.0-or-later",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@moeru/std": "catalog:",
+    "@ravu/resilience": "workspace:",
+    "@xsai-ext/providers": "catalog:",
+    "@xsai-ext/providers-data": "catalog:",
+    "@xsai/audio": "catalog:",
+    "@xsai/image": "catalog:",
+    "@xsai/text": "catalog:",
+    "msedge-tts": "catalog:",
+    "xsai-codex": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@xsai/text-responses": "catalog:"
+  }
+}

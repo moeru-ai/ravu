@@ -1,0 +1,22 @@
+{
+  "name": "@ravu/resilience",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A model that retries transient failures, and a fetch that retries one request, for RAVU.",
+  "license": "AGPL-3.0-or-later",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@moeru/std": "catalog:",
+    "@xsai/text": "catalog:",
+    "fetch-extras": "catalog:"
+  }
+}

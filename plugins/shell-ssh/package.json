@@ -1,0 +1,33 @@
+{
+  "name": "@ravu/plugin-shell-ssh",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Her shell on a machine she reaches over SSH.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": false,
+    "plugin": "./src/index.ts",
+    "setup": "./src/setup.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/plugin-shell": "workspace:",
+    "@ravu/setup": "workspace:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@ravu/plugin-shell-docker": "workspace:",
+    "@types/bun": "catalog:"
+  }
+}

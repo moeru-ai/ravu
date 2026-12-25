@@ -1,0 +1,70 @@
+{
+  "name": "@ravu/ravugram",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ravugram: Telegram as a stdio MCP server, with no model of its own.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": true,
+    "erase": "erase_message",
+    "name": "telegram",
+    "mcpServers": {
+      "telegram": {
+        "args": [
+          "mcp",
+          "telegram"
+        ],
+        "command": "ravu",
+        "env": {
+          "RAVU_CONFIG_HOME": "${RAVU_CONFIG_HOME}",
+          "RAVU_HOME": "${RAVU_HOME}",
+          "TELEGRAM_BOT_TOKEN": "${TELEGRAM_BOT_TOKEN}"
+        },
+        "subscriptions": [
+          {
+            "delivery": "push",
+            "name": "message"
+          },
+          {
+            "delivery": "push",
+            "name": "preview"
+          }
+        ]
+      }
+    },
+    "setup": "./src/setup.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./server": "./src/server.ts",
+    "./setup": "./src/setup.ts"
+  },
+  "bin": {
+    "ravugram": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:",
+    "@modelcontextprotocol/server": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/mcp-events": "workspace:",
+    "@ravu/setup": "workspace:",
+    "grammy": "catalog:",
+    "opencc-js": "catalog:",
+    "remark-gfm": "catalog:",
+    "remark-parse": "catalog:",
+    "smol-toml": "catalog:",
+    "unified": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/mdast": "catalog:"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@ravu/ravusim",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Virtual-clock simulator and vieval harness for RAVU.",
+  "license": "AGPL-3.0-or-later",
+  "bin": {
+    "ravusim": "./src/cli.ts"
+  },
+  "scripts": {
+    "eval": "bun --bun vieval run",
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/journal": "workspace:",
+    "@ravu/mcp-events": "workspace:",
+    "@ravu/ravu": "workspace:",
+    "@ravu/resilience": "workspace:",
+    "@xsai/text": "catalog:",
+    "vieval": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@types/bun": "catalog:",
+    "smol-toml": "catalog:"
+  }
+}

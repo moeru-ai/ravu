@@ -1,0 +1,39 @@
+{
+  "name": "@ravu/core",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "RAVU's event-driven Core: an injeca container for plugin modules, the loop and the journal.",
+  "license": "AGPL-3.0-or-later",
+  "exports": {
+    ".": "./src/index.ts",
+    "./attachments": "./src/attachments.ts",
+    "./bubbles": "./src/bubbles.ts",
+    "./mcp": "./src/mcp/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@modelcontextprotocol/ext-tasks": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/journal": "workspace:",
+    "@ravu/mcp-events": "workspace:",
+    "@ravu/resilience": "workspace:",
+    "@xsai/audio": "catalog:",
+    "@xsai/decide": "catalog:",
+    "@xsai/shared": "catalog:",
+    "@xsai/text": "catalog:",
+    "entities": "catalog:",
+    "injeca": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server": "catalog:",
+    "@types/bun": "catalog:",
+    "@xsai/text-responses": "catalog:"
+  }
+}

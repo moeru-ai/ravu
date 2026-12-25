@@ -1,0 +1,233 @@
+@import "@radix-ui/colors/sand.css";
+@import "@radix-ui/colors/sand-dark.css";
+@import "@radix-ui/colors/sand-alpha.css";
+@import "@radix-ui/colors/sand-dark-alpha.css";
+@import "@radix-ui/colors/tomato.css";
+@import "@radix-ui/colors/tomato-dark.css";
+@import "@radix-ui/colors/tomato-alpha.css";
+@import "@radix-ui/colors/tomato-dark-alpha.css";
+@import "@voidzero-dev/vitepress-theme/src/styles/index.css";
+
+@source "./**/*.vue";
+
+@theme inline {
+  --color-fg: var(--sand-12);
+  --color-muted: var(--sand-11);
+  --color-faint: var(--sand-9);
+  --color-line: var(--sand-6);
+  --color-line-strong: var(--sand-7);
+  --color-bg: var(--sand-1);
+  --color-bg-soft: var(--sand-2);
+  --color-surface: var(--sand-3);
+  --color-koi: var(--tomato-9);
+  --color-koi-hover: var(--tomato-10);
+  --color-koi-text: var(--tomato-11);
+  --color-koi-soft: var(--tomato-3);
+  --color-koi-border: var(--tomato-6);
+}
+
+:root,
+:root[data-variant="voidzero"],
+:root[data-theme="light"][data-variant="voidzero"],
+:root.dark:not([data-theme])[data-variant="voidzero"],
+:root[data-theme="dark"][data-variant="voidzero"] {
+  --color-brand: var(--tomato-11);
+}
+
+:root,
+:root[data-theme="light"] {
+  --color-white: var(--sand-1);
+  --color-primary: var(--sand-12);
+  --color-beige: var(--sand-2);
+  --color-nickel: var(--sand-6);
+  --color-grey: var(--sand-11);
+  --color-stroke: var(--sand-6);
+  --color-midnight: var(--sand-2);
+  --color-slate: var(--sand-3);
+  --color-electric: var(--tomato-11);
+  --color-vite: var(--tomato-11);
+  --color-space: var(--sand-12);
+
+  --vp-c-text-1: var(--sand-12);
+  --vp-c-text-2: var(--sand-11);
+  --vp-c-text-3: var(--sand-9);
+
+  --vp-c-bg: var(--sand-1);
+  --vp-c-bg-alt: var(--sand-2);
+  --vp-c-bg-elv: var(--sand-1);
+  --vp-c-bg-soft: var(--sand-3);
+
+  --vp-c-border: var(--sand-6);
+  --vp-c-divider: var(--sand-6);
+  --vp-c-gutter: var(--sand-6);
+
+  --vp-c-brand-1: var(--tomato-11);
+  --vp-c-brand-2: var(--tomato-10);
+  --vp-c-brand-3: var(--tomato-9);
+  --vp-c-brand-soft: var(--tomato-a3);
+
+  --vp-c-default-1: var(--sand-6);
+  --vp-c-default-2: var(--sand-3);
+  --vp-c-default-3: var(--sand-1);
+  --vp-c-default-soft: var(--sand-a3);
+
+  --vp-backdrop-bg-color: rgba(253, 253, 252, 0.78);
+}
+
+:root.dark:not([data-theme]),
+:root[data-theme="dark"] {
+  --color-white: var(--sand-12);
+  --color-primary: var(--sand-1);
+  --color-beige: var(--sand-2);
+  --color-nickel: var(--sand-6);
+  --color-grey: var(--sand-11);
+  --color-stroke: var(--sand-6);
+  --color-midnight: var(--sand-2);
+  --color-slate: var(--sand-3);
+  --color-electric: var(--tomato-11);
+  --color-vite: var(--tomato-11);
+  --color-space: var(--sand-1);
+
+  --vp-c-text-1: var(--sand-12);
+  --vp-c-text-2: var(--sand-11);
+  --vp-c-text-3: var(--sand-9);
+
+  --vp-c-bg: var(--sand-1);
+  --vp-c-bg-alt: var(--sand-2);
+  --vp-c-bg-elv: var(--sand-2);
+  --vp-c-bg-soft: var(--sand-3);
+
+  --vp-c-border: var(--sand-6);
+  --vp-c-divider: var(--sand-6);
+  --vp-c-gutter: #0a0a09;
+
+  --vp-c-brand-1: var(--tomato-11);
+  --vp-c-brand-2: var(--tomato-10);
+  --vp-c-brand-3: var(--tomato-9);
+  --vp-c-brand-soft: var(--tomato-a3);
+
+  --vp-c-default-1: var(--sand-7);
+  --vp-c-default-2: var(--sand-3);
+  --vp-c-default-3: var(--sand-2);
+  --vp-c-default-soft: var(--sand-a3);
+
+  --vp-backdrop-bg-color: rgba(17, 17, 16, 0.82);
+}
+
+.marketing-layout {
+  background-color: var(--sand-1);
+  color: var(--sand-12);
+}
+
+.marketing-layout h1,
+.marketing-layout h2,
+.marketing-layout h3,
+.marketing-layout h4,
+.marketing-layout h5,
+.marketing-layout h6 {
+  color: var(--sand-12);
+}
+
+.marketing-layout .button--primary {
+  position: relative;
+  isolation: isolate;
+  padding: 0.65rem 1.3rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: #ffffff;
+  background: var(--tomato-9);
+  border: 1px solid var(--tomato-10);
+  box-shadow: 0 1px 2px var(--tomato-a5);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.marketing-layout .button--primary::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(0.5rem + 3px);
+  background: linear-gradient(
+    120deg,
+    var(--tomato-9),
+    var(--tomato-7),
+    var(--tomato-10),
+    var(--tomato-8)
+  );
+  background-size: 220% 220%;
+  opacity: 0.55;
+  z-index: -2;
+  animation: koi-aura 10s ease-in-out infinite;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.marketing-layout .button--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.45rem;
+  background: var(--tomato-9);
+  z-index: -1;
+  transition: background-color 180ms ease;
+}
+
+.marketing-layout .button--primary:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -8px var(--tomato-a7);
+}
+
+.marketing-layout .button--primary:hover::before {
+  opacity: 0.9;
+  transform: scale(1.015);
+}
+
+.marketing-layout .button--primary:hover::after {
+  background: var(--tomato-10);
+}
+
+.marketing-layout .button--primary:active {
+  transform: translateY(0);
+}
+
+.marketing-layout .button--primary:focus-visible {
+  outline: 2px solid var(--tomato-9);
+  outline-offset: 3px;
+}
+
+@keyframes koi-aura {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.flex.flex-col.items-start.justify-center.-mx-2.px-2 {
+  .h-4 {
+    height: calc(var(--spacing) * 8) !important;
+  }
+}
+
+.VPLocalSearchBox {
+  --vp-local-search-bg: var(--vp-c-bg);
+  --vp-local-search-result-bg: var(--vp-c-bg-soft);
+  --vp-local-search-result-border: var(--vp-c-border);
+  --vp-local-search-result-selected-bg: var(--vp-c-brand-soft);
+  --vp-local-search-result-selected-border: var(--vp-c-brand-1);
+  --vp-local-search-highlight-bg: var(--tomato-9);
+  --vp-local-search-highlight-text: #ffffff;
+
+  color: var(--vp-c-text-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-layout .button--primary::before {
+    animation: none;
+  }
+}

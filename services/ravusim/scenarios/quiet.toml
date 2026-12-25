@@ -1,0 +1,30 @@
+start = "2026-12-01T09:00"
+days = 3
+
+[owner]
+name = "Lan"
+model = "opencode-go/deepseek-v4.1-flash"
+
+[[owner.away]]
+from = "23:30"
+to = "08:30"
+
+[[messages]]
+at = "2026-12-01T09:05"
+text = "早呀，对了这周有空帮我留意下有什么轻量顺手的终端编辑器，不急，随便记一下就行"
+
+[[messages]]
+at = "2026-12-01T18:30"
+text = "刚忙完，你今天白天都在折腾啥呢？"
+
+[[messages]]
+at = "2026-12-02T12:15"
+text = "午休摸鱼中，好困"
+
+[[messages]]
+at = "2026-12-03T10:30"
+text = "前两天说的终端编辑器你后来有想起什么吗？"
+
+[[messages]]
+at = "2026-12-03T20:00"
+text = "今晚早点休息吧，晚安"

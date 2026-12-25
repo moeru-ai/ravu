@@ -1,0 +1,8 @@
+{
+  "extends": "@moeru/tsconfig",
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "types": ["bun"]
+  },
+  "include": ["src", "test", "eval", "vieval.config.ts"]
+}

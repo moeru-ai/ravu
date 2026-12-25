@@ -1,0 +1,57 @@
+{
+  "name": "@ravu/ravuhome",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ravuhome: Home Assistant entities and state changes as a stdio MCP Events server.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": false,
+    "name": "ravuhome",
+    "mcpServers": {
+      "home": {
+        "args": [
+          "mcp",
+          "home"
+        ],
+        "command": "ravu",
+        "env": {
+          "RAVU_CONFIG_HOME": "${RAVU_CONFIG_HOME}",
+          "RAVU_HOME": "${RAVU_HOME}"
+        },
+        "subscriptions": [
+          {
+            "delivery": "push",
+            "name": "home"
+          }
+        ]
+      }
+    },
+    "setup": "./src/setup.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ravuhome": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:",
+    "@modelcontextprotocol/server": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/mcp-events": "workspace:",
+    "@ravu/setup": "workspace:",
+    "smol-toml": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@types/bun": "catalog:"
+  }
+}

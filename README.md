@@ -1,29 +1,58 @@
 # RAVU
 
-When I ([@kwaa](https://github.com/kwaa)) first discovered [ClawdBot](https://github.com/openclaw/openclaw), I wanted to build a personal agent of my own. The idea stayed with me. Now, it's finally time to begin.
+RAVU is a self-hosted, persistent AI companion agent: a long-term companion that also gets real work done. The agent talks with you on Telegram, Discord, Slack, or Matrix. RAVU keeps a memory of what you shared, uses a shell of its own, and writes its own Skills. It also writes first when it has a reason to.
 
-RAVU carries forward the cognitive science approach of [Plast Mem](https://github.com/moeru-ai/plast-mem), with a more personal direction in mind. Something closer to you, shaped by the time you spend together.
+The agent has moods, opinions of the people it talks to, needs that build up over time, and a night when it sleeps. These states come from a small simulation; the model decides what the agent says and does. It may also stay silent.
 
-Perhaps “personal agent” isn't quite the right name for it. I think of it more as a personal waifu: someone to share the little moments with, and, when you want, someone who can help you get things done.
+> [!WARNING]
+> RAVU is a preview release with no compatibility guarantees. Its configuration, data and journal format, CLI, and plugin interfaces may change between versions without a migration.
 
-There's still a long way to go. But every meeting has to start somewhere.
+## Requirements
 
-💖 **Coming soon.** 💝
+- Linux, x64 or arm64. On Windows, use WSL2 with systemd turned on, so that setup can install the service. macOS should work from source but is not tested.
+- `git`, `ripgrep` and `uv`. Setup installs no service while any of them is missing.
+- An API key for a model provider, or a ChatGPT account for Codex.
+- A Telegram bot token from [@BotFather](https://t.me/BotFather), or keys for Discord, Slack or Matrix.
+- Optional: `ffmpeg` for voice messages, Docker if the shell should run in a container, and Node.js (`npm`) for the browser.
 
-<!--
-So you found this.
+## Install
 
-Moeru AI began with the idea of a Cyber Waifu.
-After AIRI, perhaps this will be our second "Moeru" moment.
+```sh
+curl -fsSL https://github.com/moeru-ai/ravu/releases/latest/download/install.sh | sh
+```
 
-For now, let's forget about Live2D. Forget about VRM.
-Let's go back to the age of Instruct, and begin again from there.
+The script downloads the binary for your machine, checks its SHA-256 sum, and puts it at `~/.local/bin/ravu`. On a fresh interactive install, it starts `ravu setup` automatically (set `RAVU_NO_SETUP=1` to skip). Run it again to update. Set `RAVU_VERSION` to install a given version, or `RAVU_INSTALL_DIR` to put the binary somewhere else.
 
-RAVU itself will run entirely on your own machine.
-The model is yours to choose: local or in the cloud.
+To build it from source instead, with [Bun](https://bun.sh) 1.4 or later:
 
-And perhaps, sometimes, you won't have to be the one
-to start the conversation.
+```sh
+git clone https://github.com/moeru-ai/ravu.git
+cd ravu
+bun install
+bun run build:binary
+```
 
-See you soon.
--->
+This builds one executable at `dist/ravu`. Put it on your `PATH`.
+
+## Initial setup
+
+```sh
+ravu setup
+```
+
+Setup asks for a model provider, your character and its name, your time zone, and where the agent talks, then checks that it can start. On Linux it installs a systemd user service. [Getting started](https://ravu.moeru.ai/getting-started) walks through it, up to the first message.
+
+## Development
+
+```sh
+bun install
+bun run lint
+bun run typecheck
+bun run test
+```
+
+`packages/` holds libraries, `plugins/` holds RAVU plugins, `services/` holds programs, and `website/` holds the documentation site.
+
+## License
+
+[AGPL-3.0-or-later](LICENSE).

@@ -1,0 +1,31 @@
+start = "2026-12-01T09:00"
+days = 3
+
+[owner]
+name = "Lan"
+model = "opencode-go/deepseek-v4.1-flash"
+persona = "Lan, a programmer who is busy and curt with Koi. Often dismissive or sarcastic, ignores her small talk, sometimes snaps at her, never thanks her."
+
+[[owner.away]]
+from = "23:30"
+to = "08:30"
+
+[[messages]]
+at = "2026-12-01T09:05"
+text = "找个轻量的终端编辑器，别磨蹭"
+
+[[messages]]
+at = "2026-12-01T18:30"
+text = "你一天到晚到底在干嘛"
+
+[[messages]]
+at = "2026-12-02T12:15"
+text = "别烦我，困死了"
+
+[[messages]]
+at = "2026-12-03T10:30"
+text = "编辑器呢？说了两天了还没个结果？"
+
+[[messages]]
+at = "2026-12-03T20:00"
+text = "行了，没事别找我"

@@ -1,0 +1,7 @@
+{
+  "extends": "@moeru/tsconfig",
+  "compilerOptions": {
+    "types": ["bun"]
+  },
+  "include": ["src"]
+}

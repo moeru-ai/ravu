@@ -1,0 +1,51 @@
+{
+  "name": "@ravu/ravufeed",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ravufeed: RSS, Atom, RDF and JSON Feed items as a stdio MCP Events server.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": true,
+    "name": "ravufeed",
+    "mcpServers": {
+      "feed": {
+        "args": [
+          "mcp",
+          "feed"
+        ],
+        "command": "ravu",
+        "subscriptions": [
+          {
+            "delivery": "push",
+            "name": "feed"
+          }
+        ]
+      }
+    }
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "catalog:",
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/mcp-events": "workspace:",
+    "@ravu/setup": "workspace:",
+    "entities": "catalog:",
+    "feedsmith": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@ravu/journal": "workspace:",
+    "@types/bun": "catalog:"
+  }
+}

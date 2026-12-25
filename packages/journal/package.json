@@ -1,0 +1,27 @@
+{
+  "name": "@ravu/journal",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "General append-only journal of entries on Drizzle.",
+  "license": "AGPL-3.0-or-later",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sqlite": "./src/sqlite.ts",
+    "./testing": "./src/testing.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@xsai/text": "catalog:",
+    "drizzle-orm": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "drizzle-kit": "catalog:"
+  }
+}

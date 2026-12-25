@@ -1,0 +1,36 @@
+{
+  "name": "@ravu/plugin-memory-baseline-dreaming",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A pass in deep sleep that checks her notes against what happened and tidies them.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": false,
+    "plugin": "./src/index.ts",
+    "status": "./src/status.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@moeru/std": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/journal": "workspace:",
+    "@ravu/plugin-memory": "workspace:",
+    "@ravu/plugin-memory-baseline": "workspace:",
+    "@ravu/plugin-memory-baseline-wiki": "workspace:",
+    "@ravu/plugin-sleep": "workspace:",
+    "@xsai/text": "catalog:",
+    "injeca": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@ravu/plugin-image",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Image generation over provider models, with the draw tool.",
+  "license": "AGPL-3.0-or-later",
+  "ravu": {
+    "default": false,
+    "plugin": "./src/index.ts",
+    "setup": "./src/setup.ts",
+    "skills": [
+      "skills/draw"
+    ]
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./skills/draw/SKILL.md": "./skills/draw/SKILL.md",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun --bun vitest run --config ../../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:",
+    "@ravu/core": "workspace:",
+    "@ravu/providers": "workspace:",
+    "@ravu/setup": "workspace:",
+    "@xsai/image": "catalog:",
+    "@xsai/text": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  }
+}
